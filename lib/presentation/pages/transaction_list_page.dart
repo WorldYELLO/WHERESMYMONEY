@@ -71,6 +71,7 @@ class _TransactionListPageState extends State<TransactionListPage> {
     TransactionModel transaction,
     List<CategoryModel> categories,
   ) async {
+    final transactionDao = AppScope.of(context).transactionDao;
     final selected = await showModalBottomSheet<String>(
       context: context,
       builder: (context) => SafeArea(
@@ -94,10 +95,10 @@ class _TransactionListPageState extends State<TransactionListPage> {
       return;
     }
 
-    await AppScope.of(context).transactionDao.updateCategory(
-          transaction.id,
-          selected,
-        );
+    await transactionDao.updateCategory(
+      transaction.id,
+      selected,
+    );
     if (!mounted) {
       return;
     }
@@ -108,6 +109,7 @@ class _TransactionListPageState extends State<TransactionListPage> {
   }
 
   Future<void> _deleteTransaction(TransactionModel transaction) async {
+    final transactionDao = AppScope.of(context).transactionDao;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -129,7 +131,7 @@ class _TransactionListPageState extends State<TransactionListPage> {
       return;
     }
 
-    await AppScope.of(context).transactionDao.softDelete(transaction.id);
+    await transactionDao.softDelete(transaction.id);
     if (!mounted) {
       return;
     }

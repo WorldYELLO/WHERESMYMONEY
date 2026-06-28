@@ -37,6 +37,7 @@ class _ImportQueuePageState extends State<ImportQueuePage> {
   }
 
   Future<void> _deleteFile(ImportFileModel file) async {
+    final importFileDao = AppScope.of(context).importFileDao;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -58,7 +59,7 @@ class _ImportQueuePageState extends State<ImportQueuePage> {
       return;
     }
 
-    await AppScope.of(context).importFileDao.softDelete(file.id);
+    await importFileDao.softDelete(file.id);
     if (!mounted) {
       return;
     }
@@ -161,7 +162,8 @@ class _ImportFileCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            Text('${sourceLabel(file.source)} · ${formatDateTime(file.createdAt)}'),
+            Text(
+                '${sourceLabel(file.source)} · ${formatDateTime(file.createdAt)}'),
             const SizedBox(height: 8),
             Text(
               '总行数 ${file.totalRows} · 成功 ${file.parsedRows} · 失败 ${file.failedRows}',

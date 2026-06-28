@@ -67,8 +67,9 @@ class _DuplicateGroupsPageState extends State<DuplicateGroupsPage> {
       return;
     }
     setState(() => _isDetecting = true);
-    final result =
-        await AppScope.of(context).duplicateDetectionService.detectForTask(taskId);
+    final result = await AppScope.of(context)
+        .duplicateDetectionService
+        .detectForTask(taskId);
     if (!mounted) {
       return;
     }
@@ -109,7 +110,10 @@ class _DuplicateGroupsPageState extends State<DuplicateGroupsPage> {
     );
   }
 
-  Future<void> _deleteSelected(String groupId, TransactionModel transaction) async {
+  Future<void> _deleteSelected(
+      String groupId, TransactionModel transaction) async {
+    final duplicateDetectionService =
+        AppScope.of(context).duplicateDetectionService;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -133,7 +137,7 @@ class _DuplicateGroupsPageState extends State<DuplicateGroupsPage> {
       return;
     }
 
-    await AppScope.of(context).duplicateDetectionService.deleteSelected(
+    await duplicateDetectionService.deleteSelected(
       groupId,
       transactionIds: [transaction.id],
     );
@@ -265,7 +269,8 @@ class _DuplicateGroupCard extends StatelessWidget {
             ...transactions.map(
               (transaction) => ListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(transaction.merchant ?? transaction.description ?? '未知交易'),
+                title: Text(
+                    transaction.merchant ?? transaction.description ?? '未知交易'),
                 subtitle: Text(
                   '${formatDateTime(transaction.transactionTime)} · ${sourceLabel(transaction.source)} · ${paymentChannelLabel(transaction.paymentChannel)}\n'
                   '${transaction.description ?? transaction.rawDescription ?? '无备注'}',
