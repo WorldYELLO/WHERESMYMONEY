@@ -1,0 +1,34 @@
+name: wheres_my_money
+description: Local-first bill import and personal cash-flow analysis app.
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  charset: ^2.0.1
+  excel: ^4.0.6
+  file_picker: ^8.1.7
+  flutter:
+    sdk: flutter
+  path: ^1.9.0
+  sqflite: ^2.3.3
+  sqflite_common_ffi: ^2.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - database/schema.sql
+
+hooks:
+  user_defines:
+    sqlite3:
+      source: system
+      name_windows: winsqlite3
+      name: sqlite3
