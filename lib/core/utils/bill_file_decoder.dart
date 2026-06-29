@@ -9,7 +9,11 @@ class BillFileDecoder {
     try {
       return utf8.decode(bytes);
     } on FormatException {
-      return gbk.decode(bytes);
+      try {
+        return gbk.decode(bytes);
+      } on FormatException {
+        return String.fromCharCodes(bytes);
+      }
     }
   }
 }
